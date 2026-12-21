@@ -101,29 +101,6 @@
   }
 
   /* ---------- letter / about ---------- */
-  .letter-sec{background:var(--cream);padding:100px 24px 90px;position:relative;overflow:hidden;}
-  .letter-sec .sec-row{max-width:1000px;margin:0 auto 40px;}
-  .envelope-wrap{max-width:720px;margin:0 auto;position:relative;padding-bottom:150px;}
-  .letter-paper{
-    position:relative;z-index:2;width:100%;background:#fff;border-radius:5px;
-    box-shadow:0 20px 54px rgba(0,0,0,.1);padding:clamp(26px,5vw,52px) clamp(22px,5vw,54px);
-    transform:translateY(70px);opacity:0;transition:transform 1s cubic-bezier(.18,.75,.2,1),opacity .9s;
-  }
-  .letter-sec.in .letter-paper{transform:none;opacity:1;}
-  .letter-paper .quote{font-family:var(--sans);font-weight:600;font-size:clamp(20px,3vw,30px);line-height:1.3;letter-spacing:-.02em;}
-  .letter-paper .quote em{color:var(--muted);font-style:normal;}
-  .letter-paper .rule{height:1px;background:var(--line);margin:22px 0;}
-  .letter-paper .hello{font-size:13.5px;line-height:1.9;color:#3a3a3e;}
-  .letter-paper .hello b{color:var(--ink);}
-  .letter-paper .sign{margin-top:20px;font-family:var(--sans);font-weight:600;font-size:clamp(20px,3vw,28px);color:var(--ink);letter-spacing:-.02em;}
-  .letter-paper .sign span{color:var(--muted);}
-  .envelope{position:absolute;z-index:1;left:50%;bottom:0;transform:translateX(-50%);width:min(100%,760px);height:clamp(190px,30vw,300px);background:#e8e8ec;border-radius:5px;box-shadow:0 16px 40px rgba(0,0,0,.1);overflow:hidden;}
-  .envelope .flap-back{position:absolute;top:0;left:0;width:100%;height:100%;background:#dcdce2;clip-path:polygon(0 0,50% 46%,100% 0);}
-  .envelope .flap-front{position:absolute;bottom:0;left:0;width:100%;height:72%;background:#f0f0f3;clip-path:polygon(0 100%,50% 30%,100% 100%);}
-  .envelope .flap-line{position:absolute;bottom:0;left:0;width:100%;height:72%;background:#e2e2e8;clip-path:polygon(0 100%,50% 30%,100% 100%,100% 100%,0 100%);opacity:.6;}
-  .about-extra{max-width:1000px;margin:70px auto 0;}
-  @media(max-width:760px){.letter-sec{padding:80px 18px 70px;}.envelope-wrap{padding-bottom:110px;}}
-
   /* ---------- section ---------- */
   section{padding:80px 32px;}
   @media(max-width:640px){section{padding:60px 18px;}}
@@ -132,15 +109,6 @@
   .sec-row .no{font-family:var(--sans);color:var(--muted);font-size:12px;letter-spacing:.14em;text-transform:uppercase;}
 
   /* ---------- big type banner (premotio-inspired) ---------- */
-  .bigtype{padding:104px 32px 30px;background:var(--cream);overflow:hidden;position:relative;}
-  .bigtype .line{font-weight:600;font-size:clamp(52px,12.5vw,190px);line-height:.86;letter-spacing:-.055em;white-space:nowrap;}
-  .bigtype .line.right{text-align:right;}
-  .bigtype .line .stroke{color:transparent;-webkit-text-stroke:1.8px var(--ink);}
-  .bigtype .line .pink{color:var(--ink);}
-  .bigtype .cap{max-width:460px;margin:26px 0 0 6px;font-size:13px;color:var(--muted);line-height:1.8;}
-  .bigtype .floaters{position:absolute;inset:0;pointer-events:none;}
-  .bigtype .floaters img{position:absolute;width:clamp(58px,7vw,108px);border-radius:4px;box-shadow:0 10px 26px rgba(0,0,0,.14);filter:saturate(1.02);opacity:.9;}
-  @media(max-width:640px){.bigtype{padding:80px 18px 20px;}.bigtype .floaters{display:none;}}
 
   /* ---------- search overlay ---------- */
   .searchbox{position:fixed;inset:0;z-index:150;background:rgba(245,245,247,.98);display:none;flex-direction:column;align-items:center;padding-top:18vh;}
@@ -246,6 +214,111 @@
   .tl-title{font-weight:600;font-size:14px;}
   .tl-sub{color:var(--muted);font-size:12.5px;}
 
+  /* ---------- status pill (落地状态，沿用黑白灰叙事色) ---------- */
+  .sp{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:600;line-height:1.2;
+      padding:4px 11px;border-radius:100px;border:1.5px solid var(--ink);color:var(--ink);background:var(--paper);white-space:nowrap;}
+  .sp::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;flex:none;}
+  .sp.live{background:var(--ink);color:#fff;}
+  .sp.ongoing{background:var(--paper);color:var(--ink);}
+  .sp.bid{border-style:dashed;color:#6e6e73;}
+  .sp.practice{border-color:#d7d7dc;color:#9a9aa2;}
+  .sp.todo{border-color:#d7d7dc;color:#9a9aa2;background:#fafafa;}
+
+  /* ---------- 01 evidence wall ---------- */
+  .evwall{padding:76px 32px 24px;}
+  .evgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px 18px;}
+  @media(max-width:1040px){.evgrid{grid-template-columns:repeat(3,1fr);}}
+  @media(max-width:660px){.evgrid{grid-template-columns:repeat(2,1fr);gap:18px 12px;}}
+  .evc{cursor:pointer;position:relative;animation:fadeUp .5s ease both;}
+  .evc .sticker{padding:6px 6px 8px;transition:transform .3s;}
+  .evc:nth-child(odd) .sticker{transform:rotate(-1deg);}
+  .evc:nth-child(even) .sticker{transform:rotate(1deg);}
+  .evc:hover .sticker{transform:rotate(0) translateY(-5px);box-shadow:0 16px 40px rgba(0,0,0,.16);}
+  .evc .thumb{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;}
+  .evc .evcap{padding:9px 3px 0;}
+  .evc .evcap .t{font-size:12.5px;font-weight:600;line-height:1.35;}
+  .evc .evcap .r{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;}
+  .evc .evcap .en{font-size:9px;color:#a0a0a8;letter-spacing:.1em;text-transform:uppercase;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .evwall .sec-row{margin-bottom:30px;}
+
+  /* ---------- 02 role & method ---------- */
+  .method{padding:80px 32px;}
+  .method .lead{font-size:clamp(23px,4vw,44px);font-weight:600;line-height:1.22;letter-spacing:-.03em;max-width:940px;margin-bottom:42px;}
+  .method .lead em{font-style:normal;color:#a8a8b0;}
+  .method .lead b{font-weight:600;}
+  .method-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+  @media(max-width:840px){.method-grid{grid-template-columns:1fr;}}
+  .mcol{border:1px solid var(--line);border-radius:14px;background:var(--paper);padding:24px 22px;}
+  .mcol .k{font-size:10.5px;letter-spacing:.18em;color:#9a9aa2;text-transform:uppercase;font-weight:600;}
+  .mcol h3{font-size:19px;font-weight:600;margin:10px 0 14px;letter-spacing:-.02em;}
+  .mcol ul{list-style:none;}
+  .mcol li{padding:8px 0;border-bottom:1px solid var(--line);font-size:13px;color:#55555c;line-height:1.6;}
+  .mcol li:last-child{border-bottom:none;}
+  .mcol li b{color:var(--ink);font-weight:600;}
+  .mcol .bigq{font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:clamp(20px,2.4vw,28px);line-height:1.25;color:var(--ink);}
+  .mcol .qsig{display:block;margin-top:14px;font-size:11px;color:#9a9aa2;letter-spacing:.1em;}
+
+  /* ---------- 03 featured work cards ---------- */
+  .wcards{padding:16px 32px 66px;}
+  .wcard{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);border:1px solid var(--line);
+         border-radius:16px;overflow:hidden;background:var(--paper);margin-bottom:22px;box-shadow:var(--shadow);}
+  @media(max-width:860px){.wcard{grid-template-columns:1fr;}}
+  .wcard .wcimg{width:100%;aspect-ratio:3/4;height:auto;object-fit:contain;object-position:center;align-self:start;cursor:zoom-in;background:#ececf0;display:block;}
+  .wcard .wcbody{padding:16px 30px;display:flex;flex-direction:column;}
+  .wcard .wch{font-size:clamp(18px,2.4vw,25px);font-weight:600;line-height:1.32;letter-spacing:-.02em;}
+  .wcard .wch span{color:#9a9aa2;font-weight:400;}
+  .wcard .wcsub{font-size:10.5px;color:#9a9aa2;letter-spacing:.1em;margin-top:7px;text-transform:uppercase;}
+  .wcard .wcrole{display:inline-block;font-size:11px;font-weight:700;color:var(--ink);border:1.5px solid var(--ink);border-radius:100px;padding:2px 10px;vertical-align:middle;margin-left:4px;letter-spacing:0;}
+
+  /* 重点：我做了什么 / 我的动作 */
+  .wcfocus{margin-top:12px;padding:18px 20px;border:1.5px solid var(--ink);border-radius:13px;background:#fbfbfc;}
+  .wcfocus-k{font-size:10px;letter-spacing:.16em;color:var(--muted);font-weight:700;text-transform:uppercase;display:flex;align-items:center;gap:9px;}
+  .wcfocus-k::before{content:"";width:16px;height:2px;background:var(--ink);flex:none;}
+  .wcfocus-t{font-size:clamp(15px,1.9vw,19px);font-weight:600;line-height:1.5;letter-spacing:-.01em;margin:10px 0 14px;color:var(--ink);}
+  .wcactions{display:flex;flex-wrap:wrap;gap:7px;}
+  .wcactions span{font-size:11.5px;font-weight:600;color:var(--ink);background:var(--paper);border:1px solid var(--ink);border-radius:100px;padding:5px 12px;}
+
+  /* 思考路径图片预留位（版面预览） */
+  .wcpath{margin-top:10px;}
+  .wcpath .wcp-k{font-size:10px;letter-spacing:.16em;color:#9a9aa2;font-weight:700;text-transform:uppercase;margin-bottom:8px;display:flex;justify-content:space-between;align-items:baseline;}
+  .wcpath .wcp-k .wcp-hint{font-size:9.5px;color:#b0b0b6;letter-spacing:.06em;font-weight:500;}
+  .wcpath-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+  .wcslot{border:1.5px dashed #cfcfd4;border-radius:10px;
+          background:repeating-linear-gradient(45deg,#fafafb,#fafafb 10px,#f4f4f6 10px,#f4f4f6 20px);
+          display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+          text-align:center;padding:8px;color:#9a9aa2;overflow:hidden;}
+  .wcslot.slot-main{grid-column:auto;aspect-ratio:3/4;}
+  .wcslot.slot-sub{aspect-ratio:3/4;}
+  .wcslot.filled{border-style:solid;border-color:var(--line);background:#ececf0;padding:0;}
+  .wcslot img{width:100%;height:100%;object-fit:cover;display:block;}
+  .wcslot svg{width:26px;height:26px;stroke:#b4b4ba;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;}
+  .wcslot b{font-size:11px;font-weight:600;color:#7a7a82;letter-spacing:.02em;}
+  .wcslot small{font-size:9.5px;color:#b0b0b6;line-height:1.4;}
+
+  /* 次要信息 */
+  .wcmini{margin-top:auto;padding-top:8px;}
+  .wcmini>div{display:grid;grid-template-columns:76px 1fr;gap:12px;padding:7px 0;border-top:1px solid var(--line);align-items:start;}
+  .wcmini dt{font-size:11.5px;color:#9a9aa2;font-weight:600;letter-spacing:.04em;padding-top:2px;}
+  .wcmini dd{font-size:12.5px;color:#5a5a60;line-height:1.6;}
+  .wcmini dd.dim{color:#9a9aa2;}
+  .wcmini dd b{color:var(--ink);}
+  .wcmini dd .evlink{color:var(--ink);border-bottom:1.5px solid var(--ink);cursor:pointer;font-weight:600;}
+
+  /* ---------- 4 matrix ---------- */
+  .matrix{padding:16px 32px 84px;}
+  .mtable{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--paper);}
+  .mrow{display:grid;grid-template-columns:minmax(190px,1.6fr) minmax(90px,.9fr) minmax(84px,.8fr) 110px;gap:12px;
+        align-items:center;padding:11px 18px;border-bottom:1px solid var(--line);cursor:pointer;transition:background .2s;}
+  .mrow:last-child{border-bottom:none;}
+  .mrow:hover{background:#f1f1f4;}
+  .mrow .mt{font-size:12.5px;font-weight:600;}
+  .mrow .mc,.mrow .my,.mrow .mr{font-size:11.5px;color:#7a7a82;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .mrow .mstatus{text-align:right;}
+  .mhead{background:var(--ink);}
+  .mhead>div{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:#f5f5f7;}
+  .mhead .mstatus{text-align:right;}
+  @media(max-width:720px){.mrow{grid-template-columns:1fr auto;gap:5px 12px;}.mrow .mc,.mrow .my,.mrow .mr{display:none;} .mhead{display:none;}}
+
   /* ---------- contact (dark) ---------- */
   .dark{background:#1d1d1f;color:#f5f5f7;padding:90px 32px 40px;}
   .dark .big{font-family:var(--sans);font-size:clamp(44px,8vw,110px);line-height:.98;font-weight:600;text-align:center;letter-spacing:-.05em;}
@@ -266,9 +339,7 @@
 <nav class="top">
   <a class="logo" href="#top">ray chou <em>— portfolio</em></a>
   <div class="links">
-    <a href="#about">About</a>
-    <a href="#works">Works</a>
-    <a href="#about" data-xp>Experience</a>
+    <a href="#featured" data-xp>Projects</a>
     <a href="#contact">Contact</a>
   </div>
   <div class="nav-tools">
@@ -297,68 +368,21 @@
   </div>
 </div>
 
-<!-- about / letter -->
-<section class="letter-sec" id="about">
+<section class="wcards" id="featured">
   <div class="sec-row">
-    <h2>关于我</h2>
-    <span class="no">a letter from me ✳</span>
+    <h2>作品卡片</h2>
+    <span class="no">03 / featured projects ✳</span>
   </div>
-  <div class="envelope-wrap">
-    <div class="letter-paper">
-      <p class="quote">"As if cut, as if filed;<br><em>as if chiselled, as if polished.</em>"</p>
-      <div class="rule"></div>
-      <p class="hello">你好，我是 <b>周芮 Ray Chou</b>，朋友叫我「芮鹅」，一名常驻成都的平面设计师 / 视觉编辑，7 年设计经验。</p>
-      <p class="hello">从产品造型到视觉传达，我习惯把「构成感」带进每一个项目——商业空间档期主视觉、线下打卡场景、公众号交互排版，都有我的身影。曾负责「幸会 SALON」整体视觉，年均产出 200+ 篇交互排版；也为重庆光环、成都悠方、高新花园城等打造过多个档期主视觉。始终相信：<b>审美比技巧更重要，好玩比正确更难得。</b></p>
-      <p class="hello">工作之外，看电影、听音乐、追动漫，也撸猫。很高兴在这里遇见你。</p>
-      <p class="sign">Sincerely, <span>RAY CHOU</span></p>
-    </div>
-    <div class="envelope">
-      <div class="flap-back"></div>
-      <div class="flap-front"></div>
-    </div>
-  </div>
-  <div class="about-extra">
-    <div class="about-grid">
-      <div>
-        <div class="chip-row">
-          <span>Photoshop</span><span>Illustrator</span><span>After Effects</span>
-          <span>Procreate</span><span>Rhino</span><span>KeyShot</span>
-          <span>秀米交互排版</span><span>公众号运营</span>
-          <span>电影</span><span>音乐</span><span>动漫</span><span>撸猫</span>
-        </div>
-      </div>
-      <ul class="timeline">
-        <li><span class="tl-year">2020-2022</span><div><div class="tl-title">成都幸会文化传播 · 视觉编辑</div><div class="tl-sub">公众号视觉 / 沙龙发布会活动 / H5 与物料</div></div></li>
-        <li><span class="tl-year">2018</span><div><div class="tl-title">康联畅想（北京）医疗 · 建模实习生</div><div class="tl-sub">产品建模与渲染</div></div></li>
-        <li><span class="tl-year">2018-2020</span><div><div class="tl-title">南宁师范大学 · 视觉传达设计 / 本科</div></div></li>
-        <li><span class="tl-year">2015-2018</span><div><div class="tl-title">北海艺术设计学院 · 产品造型设计 / 专科</div></div></li>
-      </ul>
-    </div>
-  </div>
+  <div id="wcwrap"></div>
 </section>
 
-<!-- big type banner -->
-<div class="bigtype">
-  <div class="floaters" id="floaters"></div>
-  <div class="line">SELECTED</div>
-  <div class="line right"><span class="stroke">WORK</span><span class="pink">S</span> ✳</div>
-  <p class="cap">七年积累的一部分商业与练习作品。点开任意一张，看看画面背后的故事。</p>
-</div>
-
-<!-- works -->
-<section id="works">
+<!-- 04 其他落地档期合并矩阵 -->
+<section class="matrix" id="matrix">
   <div class="sec-row">
-    <h2>作品集</h2>
-    <span class="no">works ✳</span>
+    <h2>其他落地档期</h2>
+    <span class="no">04 / more · delivery matrix ✳</span>
   </div>
-  <div class="filters" id="filters">
-    <button class="active" data-f="all">全部</button>
-    <button data-f="kv">商业空间档期</button>
-    <button data-f="event">活动物料</button>
-    <button data-f="online">线上与排版</button>
-    <button data-f="lab">练习与实验</button>
-  </div>
-  <div class="grid" id="grid"></div>
+  <div class="mtable" id="mtable"></div>
 </section>
 
 <!-- contact -->
@@ -584,10 +608,7 @@ const works = [
 
   /* WALL 最后一环点击 → 滚到作品区并打开对应项目；其他阶段点击仍为全屏看大图 */
   function jumpToWork(i){
-    const card = grid.children[i];
-    const y = (card ? card.getBoundingClientRect().top + scrollY : document.getElementById("works").offsetTop) - 80;
-    scrollTo({top: Math.max(0, y), behavior:"smooth"});
-    setTimeout(()=>openLb(i), 430);
+    openLb(i);
   }
   cards.forEach((c,i)=>c.el.addEventListener("click", ()=>{
     const wi = HERO_WORK[i];
@@ -810,69 +831,127 @@ const works = [
   }
 })();
 
-/* ===== big-type floating cards ===== */
-(()=>{
-  const box = document.getElementById("floaters");
-  if(!box) return;
-  const pics = ["bread-kv-main","forest-v","swjoy-kv3","newyear-2025","cd-wish","gxn-food"];
-  const pos = [[2,6,-13],[7,66,10],[46,4,-7],[50,82,12],[93,8,-10],[94,72,8]];
-  pics.forEach((p,i)=>{
-    const im = document.createElement("img");
-    im.src = "assets/"+p+".jpg"; im.alt="";
-    im.style.left=pos[i][0]+"%"; im.style.top=pos[i][1]+"%";
-    im.style.transform="rotate("+pos[i][2]+"deg)";
-    box.appendChild(im);
-  });
-})();
+/* ===== 落地状态数据（按 works 下标）===== */
+const STATUS = {
+  live:  {t:"已落地使用", k:"live"},
+  use:   {t:"使用中",     k:"ongoing"},
+  bid:   {t:"投标提案",   k:"bid"},
+  practice:{t:"个人练习", k:"practice"},
+  todo:  {t:"待补充",     k:"todo"}
+};
+const ST = {0:"live",1:"live",2:"bid",3:"use",4:"live",5:"live",6:"live",7:"live",8:"use",
+            9:"todo",10:"live",11:"use",12:"live",13:"live",14:"live",15:"live",16:"live",17:"live",
+            18:"practice",19:"practice",20:"practice"};
+function sp(i){
+  const s = STATUS[ST[i]||"todo"];
+  return `<span class="sp ${s.k}">${s.t}</span>`;
+}
 
-/* ===== letter reveal on scroll ===== */
-(()=>{
-  const sec = document.querySelector(".letter-sec");
-  if(!sec || !("IntersectionObserver" in window)) { if(sec) sec.classList.add("in"); return; }
-  new IntersectionObserver((entries,ob)=>{
-    entries.forEach(en=>{ if(en.isIntersecting){ sec.classList.add("in"); ob.disconnect(); } });
-  },{threshold:.18}).observe(sec);
-})();
+/* ===== 6 张重点项目卡（顺序按用户指定）===== */
+// path: 思考路径图片数组，按顺序填入 3 个预留图位（如 ["assets/p1.webp","assets/p2.webp","assets/p3.webp"]）；留空则显示虚线占位版面
+const FEATURED = [
+  {i:1, name:"光环「重庆森林」", meta:"重庆光环 · 2026 夏",
+   role:"主导", actions:"概念发散 / 主视觉 / 延展 / 审稿对接", boundary:"策略·文案·施工按实际",
+   did:"提取王家卫梦核气质，把「金鱼在森林游动」做成主KV与延展叙事。",
+   method:"场景钩子（森林×金鱼反差）→ 定反差主题 → 打卡点+物料矩阵 → 一致性延展",
+   result:"首周超百万人次打卡", ev:"现场实拍 · 官方报道", path:[]},
+  {i:2, name:"大悦城西南 · 年度视觉投标", meta:"大悦城西南（成都/重庆/武汉）· 2026",
+   role:"独立执行", actions:"投标视觉 / AI 工作流", boundary:"策略·文案·客户对接写清",
+   did:"短周期多方向：AI 批量探索构图，人工筛选收敛、重绘调色、完成投标画面。",
+   method:"AI 只负责探索效率，最终画面人工控制。",
+   result:"完成投标交付（已中标）", ev:"交付清单 · AI探索vs人工收敛对比", path:[]},
+  {i:0, name:"悠方「双子面包节」", meta:"双子面包节 × 咖啡文化节 · 成都悠方 × 摩方 · 2024.10",
+   role:"主导", actions:"档期视觉 / 延展", boundary:"按实际",
+   did:"主KV、系列物料与 IP 延续规范，一套视觉贯穿整个档期。",
+   method:"",
+   result:"总曝光 40 万", ev:"现场实拍", path:[]},
+  {i:3, name:"花园城「近享自在」", meta:"高新花园城年度视觉 · 2024",
+   role:"主导", actions:"年度视觉 / 延展落地", boundary:"按实际",
+   did:"把「近享自在」定位视觉化，搭建物料矩阵并跟到落地。",
+   method:"",
+   result:"年度定位持续使用", ev:"上线截图 · 落地物料", path:[]},
+  {i:11,name:"幸会SALON · 公众号视觉", meta:"公众号视觉排版 · 幸会文化传播 · 2020–2022",
+   role:"负责", actions:"视觉规范 / 交互排版", boundary:"内容·运营协作",
+   did:"建立统一视觉规范与交互排版规则，模板化 + 审稿支撑高频产出。",
+   method:"高频输出靠规范，不靠加班。",
+   result:"年均 200+ 篇", ev:"上线截图 · 规范页", path:[]},
+  {i:10,name:"松活食堂 · 餐饮品牌视觉", meta:"餐饮品牌视觉 · 松活食堂 · 2025",
+   role:"主导视觉", actions:"命名 / LOGO / VI / 空间氛围 / 小程序界面", boundary:"产品·开发·施工写清",
+   did:"从 0 到 1 搭完整视觉链路，保证跨媒介一致性。",
+   method:"",
+   result:"品牌视觉落地开业", ev:"交付清单 · 现场实拍", path:[]}
+];
 
-/* render grid */
-const grid = document.getElementById("grid");
-works.forEach((w,i)=>{
+/* ===== 03 作品卡片 ===== */
+/* 卡片封面 3:4 竖版主K；无竖版素材的项目沿用横图(按 3:4 裁切显示) */
+const CARD_IMG = {
+  1:"assets/hero-09.webp",   /* 重庆森林 */
+  2:"assets/hero-11.webp",   /* 西南大悦城 */
+  0:"assets/hero-10.webp",   /* 双子面包节 */
+  3:"assets/gxn-white.jpg",  /* 花园城：无竖版，横图裁切 */
+  11:"assets/wechat-1.jpg",  /* 幸会SALON：无竖版，横图裁切 */
+  10:"assets/hero-15.webp"   /* 松活食堂 */
+};
+/* 思考路径图片槽：有图则显示图片，无图则显示虚线占位版面 */
+function wslot(f, idx, kind, title, hint){
+  const src = (f.path && f.path[idx]) || "";
+  const cls = "wcslot " + kind + (src ? " filled" : "");
+  if(src) return `<div class="${cls}"><img src="${src}" alt="${f.name} 思考路径 ${title}"></div>`;
+  return `<div class="${cls}">
+      <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 6"/><circle cx="8.5" cy="9" r="1.5"/></svg>
+      <b>${title}</b><small>${hint}</small>
+    </div>`;
+}
+const wcwrap = document.getElementById("wcwrap");
+FEATURED.forEach(f=>{
+  const w = works[f.i];
   const el = document.createElement("article");
-  el.className = "card"; el.dataset.cat = w.cat;
-  if(w.kvset){
-    el.innerHTML = `
-      <div class="sticker"><div class="kvrow">${w.kvset.map(s=>`<img src="${s}" alt="${w.title}" loading="lazy">`).join("")}</div></div>
-      <button class="kv-more" aria-label="查看全部">延展 ↗</button>
-      <div class="card-cap"><span class="t">${w.title}</span><span class="y pixel">${w.year}</span></div>
-      <div class="kv-hint">点击海报切换主打 · ${w.kvset.length} 款主视觉</div>
-      <div class="card-en">${w.en}</div>`;
-    let kvi = 0;
-    const row = el.querySelector(".kvrow");
-    row.addEventListener("click",e=>{
-      e.stopPropagation();
-      kvi = (kvi+1) % w.kvset.length;
-      row.querySelectorAll("img").forEach((im,k)=>im.classList.toggle("on",k===kvi));
-    });
-    row.querySelector("img").classList.add("on");
-    el.querySelector(".kv-more").addEventListener("click",e=>{e.stopPropagation();openLb(i);});
-  }else{
-    el.innerHTML = `
-      <div class="sticker"><img src="${w.cover}" alt="${w.title}" loading="lazy"></div>
-      <div class="card-cap"><span class="t">${w.title}</span><span class="y pixel">${w.year}</span></div>
-      <div class="card-en">${w.en}</div>`;
-    el.addEventListener("click",()=>openLb(i));
-  }
-  grid.appendChild(el);
+  el.innerHTML =
+    `<div class="wcard">
+       <img class="wcimg" src="${CARD_IMG[f.i]||w.cover}" alt="${w.title}" data-open="${f.i}">
+       <div class="wcbody">
+         <div class="wch">${f.name} <span class="wcrole">${f.role}</span></div>
+         <div class="wcsub">${f.meta}</div>
+         <div class="wcfocus">
+           <div class="wcfocus-k">我做了什么 · WHAT I DID</div>
+           <p class="wcfocus-t">${f.did}</p>
+           <div class="wcactions">${f.actions.split(/[\/·、]/).map(x=>x.trim()).filter(Boolean).map(x=>`<span>${x}</span>`).join("")}</div>
+         </div>
+         <div class="wcpath">
+           <div class="wcp-k">思考路径 · PROCESS <span class="wcp-hint">图片预留位 · 按顺序放入下方 3 个槽</span></div>
+           <div class="wcpath-grid">
+             ${wslot(f, 0, "slot-main", "主图位 01", "建议竖版 3:4 · 概念/推导")}
+             ${wslot(f, 1, "slot-sub", "图位 02", "建议竖版 3:4 · 草图")}
+             ${wslot(f, 2, "slot-sub", "图位 03", "建议竖版 3:4 · 方案对比")}
+           </div>
+         </div>
+         <dl class="wcmini">
+           ${f.method?`<div><dt>方法映射</dt><dd>${f.method}</dd></div>`:""}
+           <div><dt>协作边界</dt><dd class="dim">${f.boundary}</dd></div>
+           <div><dt>结果</dt><dd><b>${f.result}</b> &nbsp;${sp(f.i)}</dd></div>
+           <div><dt>证据</dt><dd><span class="evlink" data-open="${f.i}">${f.ev} →</span></dd></div>
+         </dl>
+       </div>
+     </div>`;
+  el.querySelectorAll("[data-open]").forEach(n=>n.addEventListener("click",e=>{e.stopPropagation();openLb(+n.dataset.open);}));
+  wcwrap.appendChild(el);
 });
 
-/* filters */
-document.getElementById("filters").addEventListener("click",e=>{
-  const btn = e.target.closest("button"); if(!btn) return;
-  document.querySelectorAll("#filters button").forEach(b=>b.classList.toggle("active",b===btn));
-  const f = btn.dataset.f;
-  document.querySelectorAll(".card").forEach(c=>{
-    c.classList.toggle("hidden", f!=="all" && c.dataset.cat!==f);
-  });
+/* ===== 04 其他落地档期合并矩阵 ===== */
+const mtable = document.getElementById("mtable");
+const featSet = new Set(FEATURED.map(f=>f.i));
+let mh = '<div class="mrow mhead"><div>项目</div><div>类别</div><div>年份</div><div class="mstatus">落地状态</div></div>';
+mtable.innerHTML = mh;
+works.forEach((w,i)=>{
+  if(featSet.has(i)) return;
+  const row = document.createElement("div");
+  row.className = "mrow";
+  row.innerHTML =
+    `<div class="mt">${w.title}</div><div class="mc">${w.en}</div>` +
+    `<div class="my">${(w.year||"").split("·")[0].trim()}</div>` +
+    `<div class="mstatus">${sp(i)}</div>`;
+  row.addEventListener("click",()=>openLb(i));
+  mtable.appendChild(row);
 });
 
 /* lightbox */
@@ -1012,7 +1091,7 @@ stage.addEventListener("click",e=>{
 
 /* nav active state */
 const navLinks = document.querySelectorAll("nav.top .links a");
-const secs = ["about","works","contact"].map(id=>document.getElementById(id));
+const secs = ["about","featured","matrix","contact"].map(id=>document.getElementById(id));
 window.addEventListener("scroll",()=>{
   let curId = "";
   secs.forEach(s=>{ if(s && s.getBoundingClientRect().top < window.innerHeight*0.4) curId = s.id; });
@@ -1040,7 +1119,7 @@ window.addEventListener("scroll",()=>{
       b.innerHTML=`<span>${w.title}</span><small>${w.en}</small>`;
       b.addEventListener("click",()=>{
         close();
-        const card=grid.children[i]; if(card){card.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(()=>card.click(),650);}
+        openLb(i);
       });
       res.appendChild(b);
     });
