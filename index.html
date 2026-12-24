@@ -283,14 +283,19 @@
   .wcpath .wcp-k{font-size:10px;letter-spacing:.16em;color:#9a9aa2;font-weight:700;text-transform:uppercase;margin-bottom:8px;display:flex;justify-content:space-between;align-items:baseline;}
   .wcpath .wcp-k .wcp-hint{font-size:9.5px;color:#b0b0b6;letter-spacing:.06em;font-weight:500;}
   .wcpath-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+  .wcpath-grid.four{grid-template-columns:repeat(4,1fr);}
   .wcslot{border:1.5px dashed #cfcfd4;border-radius:10px;
           background:repeating-linear-gradient(45deg,#fafafb,#fafafb 10px,#f4f4f6 10px,#f4f4f6 20px);
           display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
           text-align:center;padding:8px;color:#9a9aa2;overflow:hidden;}
   .wcslot.slot-main{grid-column:auto;aspect-ratio:3/4;}
   .wcslot.slot-sub{aspect-ratio:3/4;}
-  .wcslot.filled{border-style:solid;border-color:var(--line);background:#ececf0;padding:0;}
+  .wcslot.filled{border-style:solid;border-color:var(--line);background:#fff;padding:0;display:flex;flex-direction:column;aspect-ratio:auto;}
   .wcslot img{width:100%;height:100%;object-fit:cover;display:block;}
+  .wcslot.filled img{height:auto;aspect-ratio:16/9;object-fit:contain;background:#fff;cursor:zoom-in;}
+  .wcslot .wcap{padding:6px 8px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:2px;text-align:left;line-height:1.3;}
+  .wcslot .wcap b{font-size:10px;color:var(--ink);font-weight:700;}
+  .wcslot .wcap span{font-size:9px;color:#9a9aa2;}
   .wcslot svg{width:26px;height:26px;stroke:#b4b4ba;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;}
   .wcslot b{font-size:11px;font-weight:600;color:#7a7a82;letter-spacing:.02em;}
   .wcslot small{font-size:9.5px;color:#b0b0b6;line-height:1.4;}
@@ -852,9 +857,11 @@ function sp(i){
 const FEATURED = [
   {i:1, name:"光环「重庆森林」", meta:"重庆光环 · 2026 夏",
    role:"主导", actions:"概念发散 / 主视觉 / 延展 / 审稿对接", boundary:"策略·文案·施工按实际",
-   did:"提取王家卫梦核气质，把「金鱼在森林游动」做成主KV与延展叙事。",
-   method:"场景钩子（森林×金鱼反差）→ 定反差主题 → 打卡点+物料矩阵 → 一致性延展",
-   result:"首周超百万人次打卡", ev:"现场实拍 · 官方报道", path:[]},
+   did:"从「金鱼×森林」初稿出发，展开三个方向提案：客户选定方向一（金鱼色调×森林光影）+ 方向二（金鱼森林构图）结合为主KV，方向三（树影/水波）延展为装置玻璃贴等物料。",
+   method:"初稿定气质 → 三方向提案收敛 → 主KV 组合定稿 → 装置延展",
+   result:"首周超百万人次打卡", ev:"现场实拍 · 官方报道",
+   path:["assets/cqforest-draft1.webp","assets/cqforest-dir1.webp","assets/cqforest-dir2.webp","assets/cqforest-dir3.webp"],
+   pathCaps:[["初稿 · 0620","金鱼×森林 单方向完整方案"],["方向一","金鱼色调 × 森林光影"],["方向二","金鱼 + 森林排版构图"],["方向三","树影/水波 → 装置玻璃贴"]]},
   {i:2, name:"大悦城西南 · 年度视觉投标", meta:"大悦城西南（成都/重庆/武汉）· 2026",
    role:"独立执行", actions:"投标视觉 / AI 工作流", boundary:"策略·文案·客户对接写清",
    did:"短周期多方向：AI 批量探索构图，人工筛选收敛、重绘调色、完成投标画面。",
@@ -896,7 +903,10 @@ const CARD_IMG = {
 function wslot(f, idx, kind, title, hint){
   const src = (f.path && f.path[idx]) || "";
   const cls = "wcslot " + kind + (src ? " filled" : "");
-  if(src) return `<div class="${cls}"><img src="${src}" alt="${f.name} 思考路径 ${title}"></div>`;
+  if(src){
+    const cap = (f.pathCaps && f.pathCaps[idx]) || [title, hint];
+    return `<div class="${cls}"><img src="${src}" alt="${f.name} ${cap[0]}" data-fs="${src}"><div class="wcap"><b>${cap[0]}</b><span>${cap[1]}</span></div></div>`;
+  }
   return `<div class="${cls}">
       <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 6"/><circle cx="8.5" cy="9" r="1.5"/></svg>
       <b>${title}</b><small>${hint}</small>
@@ -918,11 +928,12 @@ FEATURED.forEach(f=>{
            <div class="wcactions">${f.actions.split(/[\/·、]/).map(x=>x.trim()).filter(Boolean).map(x=>`<span>${x}</span>`).join("")}</div>
          </div>
          <div class="wcpath">
-           <div class="wcp-k">思考路径 · PROCESS <span class="wcp-hint">图片预留位 · 按顺序放入下方 3 个槽</span></div>
-           <div class="wcpath-grid">
+           <div class="wcp-k">思考路径 · PROCESS <span class="wcp-hint">${(f.path&&f.path.length>3)?"初稿 → 三方向 → 组合定稿 · 点击查看大图":(f.path&&f.path.length)?"前期方向提案 · 点击查看大图":"图片预留位 · 按顺序放入下方 3 个槽"}</span></div>
+           <div class="wcpath-grid${(f.path&&f.path.length>3)?" four":""}">
              ${wslot(f, 0, "slot-main", "主图位 01", "建议竖版 3:4 · 概念/推导")}
              ${wslot(f, 1, "slot-sub", "图位 02", "建议竖版 3:4 · 草图")}
              ${wslot(f, 2, "slot-sub", "图位 03", "建议竖版 3:4 · 方案对比")}
+             ${(f.path&&f.path.length>3)?wslot(f, 3, "slot-sub", "图位 04", "建议竖版 3:4 · 方案对比"):""}
            </div>
          </div>
          <dl class="wcmini">
@@ -934,6 +945,7 @@ FEATURED.forEach(f=>{
        </div>
      </div>`;
   el.querySelectorAll("[data-open]").forEach(n=>n.addEventListener("click",e=>{e.stopPropagation();openLb(+n.dataset.open);}));
+  el.querySelectorAll("[data-fs]").forEach(n=>n.addEventListener("click",e=>{e.stopPropagation();openFs(n.dataset.fs);}));
   wcwrap.appendChild(el);
 });
 
