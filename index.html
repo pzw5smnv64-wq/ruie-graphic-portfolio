@@ -284,6 +284,7 @@
   .wcpath .wcp-k .wcp-hint{font-size:9.5px;color:#b0b0b6;letter-spacing:.06em;font-weight:500;}
   .wcpath-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
   .wcpath-grid.four{grid-template-columns:repeat(4,1fr);}
+  .wcpath-grid.five{grid-template-columns:repeat(5,1fr);}
   .wcslot{border:1.5px dashed #cfcfd4;border-radius:10px;
           background:repeating-linear-gradient(45deg,#fafafb,#fafafb 10px,#f4f4f6 10px,#f4f4f6 20px);
           display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
@@ -857,11 +858,11 @@ function sp(i){
 const FEATURED = [
   {i:1, name:"光环「重庆森林」", meta:"重庆光环 · 2026 夏",
    role:"主导", actions:"概念发散 / 主视觉 / 延展 / 审稿对接", boundary:"策略·文案·施工按实际",
-   did:"从「金鱼×森林」初稿出发，展开三个方向提案：客户选定方向一（金鱼色调×森林光影）+ 方向二（金鱼森林构图）结合为主KV，方向三（树影/水波）延展为装置玻璃贴等物料。",
-   method:"初稿定气质 → 三方向提案收敛 → 主KV 组合定稿 → 装置延展",
+   did:"三方向提案中客户选定方向一+二结合；甲方初稿（蓝绿矮树双版本）后改二版：抬高树木只留主枝干，定下王家卫式红绿对比与抽帧，方向三延展为装置玻璃贴。",
+   method:"方向提案 → 甲方初稿 → 高树木/红绿二版定调 → 装置延展",
    result:"首周超百万人次打卡", ev:"现场实拍 · 官方报道",
-   path:["assets/cqforest-draft1.webp","assets/cqforest-dir1.webp","assets/cqforest-dir2.webp","assets/cqforest-dir3.webp"],
-   pathCaps:[["初稿 · 0620","金鱼×森林 单方向完整方案"],["方向一","金鱼色调 × 森林光影"],["方向二","金鱼 + 森林排版构图"],["方向三","树影/水波 → 装置玻璃贴"]]},
+   path:["assets/cqforest-dir1.webp","assets/cqforest-dir2.webp","assets/cqforest-firstdraft.webp","assets/cqforest-v2.webp","assets/cqforest-dir3.webp"],
+   pathCaps:[["方向一","金鱼色调 × 森林光影"],["方向二","金鱼+森林构图 · 与一结合定KV"],["甲方初稿 · 0619","蓝绿矮树 / 01蓝·02橙双版本"],["二版修改 · 0620","高树木主枝干 + 红绿抽帧定调"],["方向三 · 延展","树影/水波 → 装置玻璃贴"]]},
   {i:2, name:"大悦城西南 · 年度视觉投标", meta:"大悦城西南（成都/重庆/武汉）· 2026",
    role:"独立执行", actions:"投标视觉 / AI 工作流", boundary:"策略·文案·客户对接写清",
    did:"短周期多方向：AI 批量探索构图，人工筛选收敛、重绘调色、完成投标画面。",
@@ -928,12 +929,13 @@ FEATURED.forEach(f=>{
            <div class="wcactions">${f.actions.split(/[\/·、]/).map(x=>x.trim()).filter(Boolean).map(x=>`<span>${x}</span>`).join("")}</div>
          </div>
          <div class="wcpath">
-           <div class="wcp-k">思考路径 · PROCESS <span class="wcp-hint">${(f.path&&f.path.length>3)?"初稿 → 三方向 → 组合定稿 · 点击查看大图":(f.path&&f.path.length)?"前期方向提案 · 点击查看大图":"图片预留位 · 按顺序放入下方 3 个槽"}</span></div>
-           <div class="wcpath-grid${(f.path&&f.path.length>3)?" four":""}">
+           <div class="wcp-k">思考路径 · PROCESS <span class="wcp-hint">${(f.path&&f.path.length>4)?"方向提案 → 甲方初稿 → 二版定调 · 点击查看大图":(f.path&&f.path.length)?"前期方向提案 · 点击查看大图":"图片预留位 · 按顺序放入下方 3 个槽"}</span></div>
+           <div class="wcpath-grid${(f.path&&f.path.length>4)?" five":(f.path&&f.path.length>3)?" four":""}">
              ${wslot(f, 0, "slot-main", "主图位 01", "建议竖版 3:4 · 概念/推导")}
              ${wslot(f, 1, "slot-sub", "图位 02", "建议竖版 3:4 · 草图")}
              ${wslot(f, 2, "slot-sub", "图位 03", "建议竖版 3:4 · 方案对比")}
              ${(f.path&&f.path.length>3)?wslot(f, 3, "slot-sub", "图位 04", "建议竖版 3:4 · 方案对比"):""}
+             ${(f.path&&f.path.length>4)?wslot(f, 4, "slot-sub", "图位 05", "建议竖版 3:4 · 方案对比"):""}
            </div>
          </div>
          <dl class="wcmini">
