@@ -297,33 +297,37 @@
   .wcslot b{font-size:13px;font-weight:600;color:#6c6c74;letter-spacing:.02em;}
   .wcslot small{font-size:11px;color:#9a9aa2;line-height:1.4;}
 
-  /* Apple 风格悬停引导：macOS Dock 气泡 + 轻微放大反馈 */
-  .wcslot.filled{transition:transform .24s cubic-bezier(.16,1,.3,1),box-shadow .24s ease,border-color .24s ease;}
-  .wcslot.filled:hover{border-color:var(--ink);box-shadow:0 12px 30px rgba(0,0,0,.15);transform:translateY(-3px);z-index:3;}
-  .wcslot.filled img{transition:transform .4s cubic-bezier(.16,1,.3,1);}
-  .wcslot.filled:hover img{transform:scale(1.04);}
-  .wcslot .wz{transition:background .2s ease,transform .24s cubic-bezier(.16,1,.3,1);}
-  .wcslot.filled:hover .wz{background:var(--ink);transform:scale(1.12);}
+  /* Apple 风格悬停引导：macOS Dock 气泡 + 明显放大反馈 */
+  .wcslot.filled{cursor:zoom-in;transition:transform .22s cubic-bezier(.16,1,.3,1),box-shadow .22s ease,border-color .22s ease;}
+  .wcslot.filled:hover{border:2px solid var(--ink);box-shadow:0 18px 42px rgba(0,0,0,.24);transform:translateY(-5px) scale(1.035);z-index:4;}
+  .wcslot.filled img{transition:transform .42s cubic-bezier(.16,1,.3,1);}
+  .wcslot.filled:hover img{transform:scale(1.06);}
+  .wcslot .wz{display:flex;align-items:center;justify-content:center;white-space:nowrap;
+              transition:background .2s ease,transform .24s cubic-bezier(.16,1,.3,1),width .24s ease,padding .24s ease;}
+  .wcslot.filled:hover .wz{width:auto;height:26px;padding:0 10px;line-height:1;background:var(--ink);
+              box-shadow:0 4px 12px rgba(0,0,0,.28);}
+  .wcslot.filled:hover .wz::after{content:"点击查看大图";font-size:11px;font-weight:700;margin-left:5px;letter-spacing:.02em;}
   #appleTip{position:fixed;left:0;top:0;z-index:9999;pointer-events:none;opacity:0;
-            transform:translate3d(-9999px,-9999px,0);transition:opacity .16s ease;}
+            transform:translate3d(-9999px,-9999px,0);transition:opacity .12s ease;}
   #appleTip.show{opacity:1;}
-  #appleTip .tip-b{position:relative;display:flex;align-items:center;gap:6px;
-            background:rgba(246,246,248,.84);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);
-            color:#1d1d1f;border:.5px solid rgba(0,0,0,.12);border-radius:9px;padding:5px 11px;
-            box-shadow:0 10px 28px rgba(0,0,0,.18),0 1px 2px rgba(0,0,0,.06);
+  #appleTip .tip-b{position:relative;display:flex;align-items:center;gap:8px;
+            background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);
+            color:#111;border:1.5px solid rgba(0,0,0,.82);border-radius:10px;padding:7px 14px;
+            box-shadow:0 14px 36px rgba(0,0,0,.24),0 2px 6px rgba(0,0,0,.1);
             font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC",sans-serif;
-            font-size:12px;font-weight:600;line-height:1.3;letter-spacing:.01em;white-space:nowrap;
-            transform:translate(-50%,-100%) scale(.9);transform-origin:50% 100%;
+            font-size:13px;font-weight:700;line-height:1.3;letter-spacing:.01em;white-space:nowrap;
+            transform:translate(-50%,-100%) scale(.84);transform-origin:50% 100%;
             transition:transform .22s cubic-bezier(.16,1,.3,1);}
   #appleTip.show .tip-b{transform:translate(-50%,-100%) scale(1);}
-  #appleTip.below .tip-b{transform:translate(-50%,0) scale(.9);transform-origin:50% 0;}
+  #appleTip.below .tip-b{transform:translate(-50%,0) scale(.84);transform-origin:50% 0;}
   #appleTip.below.show .tip-b{transform:translate(-50%,0) scale(1);}
-  #appleTip .tip-b::after{content:"";position:absolute;left:var(--caret,50%);bottom:-5px;width:10px;height:10px;
-            transform:translateX(-50%) rotate(45deg);background:rgba(247,247,249,.94);
-            border-right:.5px solid rgba(0,0,0,.12);border-bottom:.5px solid rgba(0,0,0,.12);border-radius:1px;}
-  #appleTip.below .tip-b::after{bottom:auto;top:-5px;border:none;border-left:.5px solid rgba(0,0,0,.12);border-top:.5px solid rgba(0,0,0,.12);}
-  #appleTip .tip-ic{font-size:13px;font-weight:700;}
-  #appleTip .tip-sub{color:#6e6e73;font-weight:500;padding-left:7px;margin-left:2px;border-left:1px solid rgba(0,0,0,.14);}
+  #appleTip .tip-b::after{content:"";position:absolute;left:var(--caret,50%);bottom:-6px;width:11px;height:11px;
+            transform:translateX(-50%) rotate(45deg);background:#fff;
+            border-right:1.5px solid rgba(0,0,0,.82);border-bottom:1.5px solid rgba(0,0,0,.82);border-radius:1px;}
+  #appleTip.below .tip-b::after{bottom:auto;top:-6px;border:none;border-left:1.5px solid rgba(0,0,0,.82);border-top:1.5px solid rgba(0,0,0,.82);}
+  #appleTip .tip-ic{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;
+            border-radius:6px;background:var(--ink);color:#fff;font-size:12px;font-weight:700;}
+  #appleTip .tip-sub{color:#6e6e73;font-weight:600;padding-left:8px;margin-left:1px;border-left:1px solid rgba(0,0,0,.18);}
   @media(hover:none){#appleTip{display:none;}}
 
   /* 次要信息 */
@@ -990,9 +994,10 @@ FEATURED.forEach(f=>{
     raf = 0;
     if(!active) return;
     const w = tip.offsetWidth, h = tip.offsetHeight, pad = 12;
+    const r = active.getBoundingClientRect();
     const cx = Math.max(w/2 + pad, Math.min(window.innerWidth - w/2 - pad, mx));
-    const below = my - h - 14 < pad;
-    const cy = below ? my + 18 : my - 14;
+    const below = r.top - h - 18 < pad;
+    const cy = below ? r.bottom + 10 + h : r.top - 10;
     tip.classList.toggle("below", below);
     const caret = Math.max(12, Math.min(88, (mx - (cx - w/2)) / w * 100));
     tip.style.setProperty("--caret", caret.toFixed(1) + "%");
