@@ -172,6 +172,7 @@
   .lb-row{display:flex;gap:10px;height:min(74vh,660px);width:100%;max-width:100%;align-items:center;}
   .lb-row img{height:100%;width:0;flex:1 1 0;min-width:0;object-fit:cover;border-radius:10px;box-shadow:var(--shadow);cursor:pointer;transition:flex .5s cubic-bezier(.6,0,.3,1);}
   .lb-row img.main{flex:2.6 1 0;}
+  .lb-row.pair img,.lb-row.pair img.main{flex:1 1 0;object-fit:contain;background:#111;}
   .lb-nav{position:absolute;top:50%;transform:translateY(-50%);background:var(--paper);border:2px solid var(--ink);border-radius:100px;width:72px;height:72px;font-size:28px;cursor:pointer;transition:all .2s;z-index:5;box-shadow:var(--shadow);}
   .lb-nav:hover{background:var(--ink);color:var(--cream);transform:translateY(-50%) scale(1.08);}
   .lb-nav:active{transform:translateY(-50%) scale(.94);}
@@ -280,8 +281,8 @@
 
   /* 思考路径图片预留位（版面预览） */
   .wcpath{margin-top:10px;}
-  .wcpath .wcp-k{font-size:10px;letter-spacing:.16em;color:#9a9aa2;font-weight:700;text-transform:uppercase;margin-bottom:8px;display:flex;justify-content:space-between;align-items:baseline;}
-  .wcpath .wcp-k .wcp-hint{font-size:9.5px;color:#b0b0b6;letter-spacing:.06em;font-weight:500;}
+  .wcpath .wcp-k{font-size:12px;letter-spacing:.14em;color:#9a9aa2;font-weight:700;text-transform:uppercase;margin-bottom:8px;display:flex;justify-content:space-between;align-items:baseline;}
+  .wcpath .wcp-k .wcp-hint{font-size:11px;color:#9a9aa2;letter-spacing:.06em;font-weight:500;}
   .wcpath-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
   .wcpath-grid.four{grid-template-columns:repeat(4,1fr);}
   .wcpath-grid.five{grid-template-columns:repeat(5,1fr);}
@@ -295,11 +296,11 @@
   .wcslot img{width:100%;height:100%;object-fit:cover;display:block;}
   .wcslot.filled img{height:auto;aspect-ratio:16/9;object-fit:contain;background:#fff;cursor:zoom-in;}
   .wcslot .wcap{padding:6px 8px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:2px;text-align:left;line-height:1.3;}
-  .wcslot .wcap b{font-size:10px;color:var(--ink);font-weight:700;}
-  .wcslot .wcap span{font-size:9px;color:#9a9aa2;}
+  .wcslot .wcap b{font-size:12px;color:var(--ink);font-weight:700;}
+  .wcslot .wcap span{font-size:10.5px;color:#8a8a92;}
   .wcslot svg{width:26px;height:26px;stroke:#b4b4ba;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;}
-  .wcslot b{font-size:11px;font-weight:600;color:#7a7a82;letter-spacing:.02em;}
-  .wcslot small{font-size:9.5px;color:#b0b0b6;line-height:1.4;}
+  .wcslot b{font-size:13px;font-weight:600;color:#6c6c74;letter-spacing:.02em;}
+  .wcslot small{font-size:11px;color:#9a9aa2;line-height:1.4;}
 
   /* 次要信息 */
   .wcmini{margin-top:auto;padding-top:8px;}
@@ -452,7 +453,7 @@ const works = [
     hero:["assets/hero-09.webp"],
     desc:"以王家卫式梦核感为思路：森林与金鱼装置结合、高饱和度迷幻光感、金鱼在森林中游动。夏日限定展落地沐光森林 O' Garden，用小成本场景感打造线下超强流量打卡点位，含超透卡与线上宣发物料。",
     tags:["主视觉","线下打卡","线上宣发"], year:"2026",
-    imgs:[["assets/forest-h.jpg","assets/forest-v.jpg"],"assets/forest-goldfish.mp4","assets/cq-forest-spot.jpg","assets/cq-forest-online.jpg"]
+    imgs:[["assets/forest-h.jpg","assets/forest-v.jpg"],"assets/forest-goldfish.mp4","assets/cq-forest-spot.jpg",["assets/cqforest-glass1.jpg","assets/cqforest-glass2.jpg"],"assets/cq-forest-online.jpg"]
   },
   {
     title:"西南大悦城 · 年度视觉提案（已中标）", en:"JOY CITY · JOY IN LIVE", cat:"kv", cover:"assets/swjoy-kv1.jpg",
@@ -1020,10 +1021,11 @@ function render(){
       const v = document.getElementById("lbVid"); v.pause(); v.removeAttribute("src"); v.style.display = "none";
       const row = document.getElementById("lbRow");
       row.style.display = "flex"; row.style.height = "";
+      row.classList.toggle("pair", item.length === 2);
       row.innerHTML = item.map((s,i)=>`<img src="${s}" class="${i===lbKvi?"main":""}" data-i="${i}" alt="">`).join("");
       row.querySelectorAll("img").forEach(el=>el.addEventListener("click",e=>{
         e.stopPropagation();
-        if(row.dataset.mixed || el.classList.contains("main")){ openFs(el.src); }
+        if(row.classList.contains("pair") || row.dataset.mixed || el.classList.contains("main")){ openFs(el.src); }
         else{ lbKvi = +el.dataset.i; render(); }
       }));
       /* 横竖混排时按各图原始比例分配宽度并计算行高，完整展示不裁切；比例一致(如四联竖版)保持原样式 */
