@@ -256,8 +256,8 @@
   .wcard{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);border:1px solid var(--line);
          border-radius:16px;overflow:hidden;background:var(--paper);margin-bottom:22px;box-shadow:var(--shadow);}
   @media(max-width:860px){.wcard{grid-template-columns:1fr;}}
-  .wcard .wcimg{width:100%;aspect-ratio:3/4;height:auto;object-fit:contain;object-position:center;align-self:start;cursor:zoom-in;background:#ececf0;display:block;}
-  .wcard .wcbody{padding:16px 30px;display:flex;flex-direction:column;}
+  .wcard .wcimg{width:100%;height:100%;aspect-ratio:auto;object-fit:contain;object-position:center;align-self:stretch;cursor:zoom-in;background:#ececf0;display:block;}
+  .wcard .wcbody{padding:16px 30px;display:flex;flex-direction:column;min-height:0;}
   .wcard .wch{font-size:clamp(18px,2.4vw,25px);font-weight:600;line-height:1.32;letter-spacing:-.02em;}
   .wcard .wch span{color:#9a9aa2;font-weight:400;}
   .wcard .wcsub{font-size:10.5px;color:#9a9aa2;letter-spacing:.1em;margin-top:7px;text-transform:uppercase;}
@@ -272,15 +272,16 @@
   .wcactions span{font-size:11.5px;font-weight:600;color:var(--ink);background:var(--paper);border:1px solid var(--ink);border-radius:100px;padding:5px 12px;}
 
   /* 思考路径图片预留位（版面预览） */
-  .wcpath{margin-top:10px;}
+  .wcpath{margin-top:10px;flex:0 1 auto;min-height:0;display:flex;flex-direction:column;}
   .wcpath .wcp-k{font-size:12px;letter-spacing:.14em;color:#9a9aa2;font-weight:700;text-transform:uppercase;margin-bottom:8px;display:flex;justify-content:space-between;align-items:baseline;}
   .wcpath .wcp-k .wcp-hint{font-size:11px;color:#9a9aa2;letter-spacing:.06em;font-weight:500;}
   .wcpath .wcp-k .wcp-zoom{display:inline-flex;align-items:center;gap:4px;margin-left:10px;padding:4px 12px;border-radius:100px;background:var(--ink);color:#fff;font-size:11px;letter-spacing:.02em;font-weight:700;text-transform:none;white-space:nowrap;vertical-align:middle;}
-  .wcslot.filled{position:relative;}
+  .wcslot.filled{position:relative;min-height:0;}
   .wcslot .wz{position:absolute;top:5px;right:5px;width:22px;height:22px;border-radius:6px;background:rgba(0,0,0,.78);color:#fff;font-size:13px;line-height:22px;text-align:center;font-weight:700;pointer-events:none;}
-  .wcpath-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+  .wcpath-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;flex:0 1 auto;min-height:0;}
   .wcpath-grid.four{grid-template-columns:repeat(4,1fr);}
   .wcpath-grid.five{grid-template-columns:repeat(5,1fr);}
+  .wcpath-grid.six{grid-template-columns:repeat(3,1fr);}
   .wcslot{border:1.5px dashed #cfcfd4;border-radius:10px;
           background:repeating-linear-gradient(45deg,#fafafb,#fafafb 10px,#f4f4f6 10px,#f4f4f6 20px);
           display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
@@ -289,8 +290,8 @@
   .wcslot.slot-sub{aspect-ratio:3/4;}
   .wcslot.filled{border-style:solid;border-color:var(--line);background:#fff;padding:0;display:flex;flex-direction:column;aspect-ratio:auto;}
   .wcslot img{width:100%;height:100%;object-fit:cover;display:block;}
-  .wcslot.filled img{height:auto;aspect-ratio:16/9;object-fit:contain;background:#fff;cursor:zoom-in;}
-  .wcslot .wcap{padding:6px 8px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:2px;text-align:left;line-height:1.3;}
+  .wcslot.filled img{height:auto;flex:0 1 auto;min-height:0;aspect-ratio:16/9;object-fit:contain;background:#fff;cursor:zoom-in;}
+  .wcslot .wcap{padding:6px 8px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:2px;text-align:left;line-height:1.3;flex:none;}
   .wcslot .wcap b{font-size:12px;color:var(--ink);font-weight:700;}
   .wcslot .wcap span{font-size:10.5px;color:#8a8a92;}
   .wcslot svg{width:26px;height:26px;stroke:#b4b4ba;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;}
@@ -499,7 +500,9 @@ const works = [
     title:"高新花园城 · 年度视觉「近享自在」", en:"ENJOYMENT", cat:"kv", cover:"assets/gxn-white.jpg",
     desc:"成都高新花园城年度视觉（现已投入使用）：主题「近享自在 ENJOYMENT」，以通透轻盈的 3D 流体彩带串联三大人群篇章——都市白领篇「让生活充盈」、亲子家庭篇「让童心稚趣」、餐饮篇「让美食相伴」，并输出主字体标志横竖版规范。",
     tags:["年度视觉","3D 流体","人群分篇"], year:"2024 · 使用中",
-    imgs:["assets/gxn-white.jpg","assets/gxn-family.jpg","assets/gxn-food.jpg","assets/gxn-logo.jpg"]
+    imgs:["assets/gxn-white.jpg","assets/gxn-family.jpg","assets/gxn-food.jpg","assets/gxn-logo.jpg",
+          "assets/gxn-hoarding-1.webp","assets/gxn-glass.webp","assets/gxn-member.webp","assets/gxn-hoarding-2.webp",
+          "assets/gxn-escalator.webp","assets/gxn-lightbox.webp","assets/gxn-food-stand.webp","assets/gxn-hoarding-3.webp"]
   },
   {
     title:"重庆光环 · 潮燃跃动运动季", en:"Trendy Sports Season", cat:"kv", cover:"assets/sport-2025.jpg",
@@ -917,7 +920,10 @@ const FEATURED = [
    role:"主导", actions:"年度视觉 / 延展落地", boundary:"按实际",
    did:"把「近享自在」定位视觉化，搭建物料矩阵并跟到落地。",
    method:"",
-   result:"年度定位持续使用", ev:"上线截图 · 落地物料", path:[]},
+   result:"年度定位持续使用", ev:"上线截图 · 落地物料",
+   path:["assets/gxn-path-1.webp","assets/gxn-path-2.webp","assets/gxn-path-3.webp","assets/gxn-path-4.webp","assets/gxn-path-5.webp","assets/gxn-path-6.webp"],
+   pathHint:"项目解读 → 三板块灵感 → 三板块手绘线稿 → 生活充盈 / 童心稚趣 / 美食相伴",
+   pathCaps:[["项目解读","目的 · 客群与特点提炼 · 沉浸式花园生活"],["灵感参考","三板块意象图：都市白领 / 亲子家庭 / 餐饮"],["手绘线稿","三板块主 K 线稿同框定形"],["让生活充盈","都市白领 · 主 K 手绘稿（精致 + 时尚）"],["让童心稚趣","亲子家庭 · 主 K 手绘稿（童真 + 活泼）"],["让美食相伴","美食场景 · 主 K 手绘稿（暖调 + 食欲）"]]},
   {i:11,name:"幸会SALON · 公众号视觉", meta:"公众号视觉排版 · 幸会文化传播 · 2020–2022",
    role:"负责", actions:"视觉规范 / 交互排版", boundary:"内容·运营协作",
    did:"建立统一视觉规范与交互排版规则，模板化 + 审稿支撑高频产出。",
@@ -936,7 +942,7 @@ const CARD_IMG = {
   1:"assets/hero-09.webp",   /* 重庆森林 */
   2:"assets/hero-11.webp",   /* 西南大悦城 */
   0:"assets/hero-10.webp",   /* 双子面包节 */
-  3:"assets/gxn-white.jpg",  /* 花园城：无竖版，横图裁切 */
+  3:"assets/gxn-card-kv.webp", /* 花园城：三段主K竖版 3:4 */
   11:"assets/wechat-1.jpg",  /* 幸会SALON：无竖版，横图裁切 */
   10:"assets/hero-15.webp"   /* 松活食堂 */
 };
@@ -970,12 +976,13 @@ FEATURED.forEach(f=>{
          </div>
          <div class="wcpath">
            <div class="wcp-k">思考路径 · PROCESS <span class="wcp-hint">${(f.path&&f.path.length)?(f.pathHint||"前期方向提案")+' <b class="wcp-zoom">⤢ 点击查看大图</b>':"图片预留位 · 按顺序放入下方 3 个槽"}</span></div>
-           <div class="wcpath-grid${(f.path&&f.path.length>4)?" five":(f.path&&f.path.length>3)?" four":""}">
+           <div class="wcpath-grid${(f.path&&f.path.length>5)?" six":(f.path&&f.path.length>4)?" five":(f.path&&f.path.length>3)?" four":""}">
              ${wslot(f, 0, "slot-main", "主图位 01", "建议竖版 3:4 · 概念/推导")}
              ${wslot(f, 1, "slot-sub", "图位 02", "建议竖版 3:4 · 草图")}
              ${wslot(f, 2, "slot-sub", "图位 03", "建议竖版 3:4 · 方案对比")}
              ${(f.path&&f.path.length>3)?wslot(f, 3, "slot-sub", "图位 04", "建议竖版 3:4 · 方案对比"):""}
              ${(f.path&&f.path.length>4)?wslot(f, 4, "slot-sub", "图位 05", "建议竖版 3:4 · 方案对比"):""}
+             ${(f.path&&f.path.length>5)?wslot(f, 5, "slot-sub", "图位 06", "建议竖版 3:4 · 方案对比"):""}
            </div>
          </div>
          <dl class="wcmini">
@@ -990,6 +997,20 @@ FEATURED.forEach(f=>{
   el.querySelectorAll("[data-fs]").forEach(n=>n.addEventListener("click",e=>{e.stopPropagation();openFs(n.dataset.fs);}));
   wcwrap.appendChild(el);
 });
+
+/* 所有作品卡片以重庆森林卡片（第 1 张）原始高度为基准统一，左图 contain 完整不裁切、左右齐平 */
+function syncCardHeights(){
+  const cards=[...document.querySelectorAll(".wcard")];
+  if(!cards.length) return;
+  cards.forEach(c=>{c.style.height="";});
+  if(window.innerWidth<=860) return;
+  const h=cards[0].offsetHeight;
+  cards.forEach(c=>{c.style.height=h+"px";});
+}
+syncCardHeights();
+window.addEventListener("load",syncCardHeights);
+let __cardResizeTimer;
+window.addEventListener("resize",()=>{clearTimeout(__cardResizeTimer);__cardResizeTimer=setTimeout(syncCardHeights,120);});
 
 /* Apple 风格悬停引导：macOS Dock 放大起伏（余弦钟形 + 弹簧阻尼）+ 气泡追随 */
 (()=>{
@@ -1096,7 +1117,12 @@ function setMedia(src){
   const isVideo = /\.(mp4|webm|mov)$/i.test(src);
   if(isVideo){
     img.style.display = "none"; vid.style.display = "";
-    if(vid.getAttribute("src")!==src) vid.setAttribute("src", src);
+    if(vid.dataset.src!==src){
+      vid.dataset.src = src;
+      vid.poster = src.replace(/\.mp4$/i,"-poster.jpg");
+      vid.innerHTML = `<source src="${src}" type="video/mp4"><source src="${src.replace(/\.mp4$/i,".webm")}" type="video/webm">`;
+      vid.load();
+    }
     vid.play().catch(()=>{});
   }else{
     vid.pause(); vid.removeAttribute("src"); vid.style.display = "none"; img.style.display = "";
