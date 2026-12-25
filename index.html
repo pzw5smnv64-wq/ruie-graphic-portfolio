@@ -934,7 +934,6 @@ const FEATURED = [
    did:"建立统一视觉规范与交互排版规则，模板化 + 审稿支撑高频产出。",
    method:"高频输出靠规范，不靠加班。",
    result:"年均 200+ 篇", ev:"上线截图 · 规范页", path:[],
-   cta:"查看「幸会」公众号推文作品 · 2020.08–2022.05", url:"",
    article:"https://mp.weixin.qq.com/s/uojURO_7XUADywoT3Uy8NQ"},
   {i:10,name:"松活食堂 · 餐饮品牌视觉", meta:"餐饮品牌视觉 · 松活食堂 · 2025",
    role:"主导视觉", actions:"命名 / LOGO / VI / 空间氛围 / 小程序界面", boundary:"产品·开发·施工写清",
@@ -981,7 +980,7 @@ FEATURED.forEach(f=>{
            <p class="wcfocus-t">${f.did}</p>
            <div class="wcactions">${f.actions.split(/[\/·、]/).map(x=>x.trim()).filter(Boolean).map(x=>`<span>${x}</span>`).join("")}</div>
          </div>
-         ${(f.cta||f.article)?`<div class="wclinks">${f.cta?`<a class="wclink" href="${f.url||'#'}" ${f.url?'target="_blank" rel="noopener"':`data-open="${f.i}"`}>${f.cta} →</a>`:""}${f.article?`<a class="wclink sub" href="${f.article}" target="_blank" rel="noopener">代表推文 ↗</a>`:""}</div>`:""}
+         ${f.article?`<div class="wclinks"><a class="wclink sub" href="${f.article}" target="_blank" rel="noopener">代表推文 ↗</a></div>`:""}
          <div class="wcpath">
            <div class="wcp-k">思考路径 · PROCESS <span class="wcp-hint">${(f.path&&f.path.length)?(f.pathHint||"前期方向提案")+' <b class="wcp-zoom">⤢ 点击查看大图</b>':"图片预留位 · 按顺序放入下方 3 个槽"}</span></div>
            <div class="wcpath-grid${(f.path&&f.path.length>5)?" six":(f.path&&f.path.length>4)?" five":(f.path&&f.path.length>3)?" four":""}">
