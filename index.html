@@ -270,6 +270,8 @@
   .wcfocus-t{font-size:clamp(15px,1.9vw,19px);font-weight:600;line-height:1.5;letter-spacing:-.01em;margin:10px 0 14px;color:var(--ink);}
   .wcactions{display:flex;flex-wrap:wrap;gap:7px;}
   .wcactions span{font-size:11.5px;font-weight:600;color:var(--ink);background:var(--paper);border:1px solid var(--ink);border-radius:100px;padding:5px 12px;}
+  .wcard .wclink{display:inline-flex;align-items:center;align-self:flex-start;gap:6px;margin-top:10px;padding:6px 14px;border:1.5px solid var(--ink);border-radius:100px;background:var(--ink);color:#fff;font-size:11.5px;font-weight:700;letter-spacing:.02em;text-decoration:none;cursor:pointer;transition:opacity .2s,transform .2s;}
+  .wcard .wclink:hover{opacity:.84;transform:translateY(-1px);}
 
   /* 思考路径图片预留位（版面预览） */
   .wcpath{margin-top:10px;flex:0 1 auto;min-height:0;display:flex;flex-direction:column;}
@@ -561,7 +563,7 @@ const works = [
     title:"幸会SALON · 公众号排版", en:"Official Account Layout", cat:"online", cover:"assets/wechat-1.jpg",
     desc:"2020.08–2022.05 长期负责「幸会SALON」公众号视觉排版，平均每年 200 篇，整篇交互设计、增加阅读趣味性。",
     tags:["交互排版","长期项目"], year:"2020-2022",
-    imgs:["assets/wechat-1.jpg","assets/wechat-2.jpg"]
+    imgs:["assets/wechat-1.jpg","assets/wechat-p21.webp","assets/wechat-2.jpg","assets/wechat-p23.webp"]
   },
   {
     title:"幸会SALON · 年度盛会发布会", en:"Press Conference", cat:"event", cover:"assets/salon-gala.jpg",
@@ -924,11 +926,12 @@ const FEATURED = [
    path:["assets/gxn-path-1.webp","assets/gxn-path-2.webp","assets/gxn-path-3.webp","assets/gxn-path-4.webp","assets/gxn-path-5.webp","assets/gxn-path-6.webp"],
    pathHint:"项目解读 → 三板块灵感 → 三板块手绘线稿 → 生活充盈 / 童心稚趣 / 美食相伴",
    pathCaps:[["项目解读","目的 · 客群与特点提炼 · 沉浸式花园生活"],["灵感参考","三板块意象图：都市白领 / 亲子家庭 / 餐饮"],["手绘线稿","三板块主 K 线稿同框定形"],["让生活充盈","都市白领 · 主 K 手绘稿（精致 + 时尚）"],["让童心稚趣","亲子家庭 · 主 K 手绘稿（童真 + 活泼）"],["让美食相伴","美食场景 · 主 K 手绘稿（暖调 + 食欲）"]]},
-  {i:11,name:"幸会SALON · 公众号视觉", meta:"公众号视觉排版 · 幸会文化传播 · 2020–2022",
+  {i:11,name:"幸会SALON · 公众号视觉", meta:"公众号视觉排版 · 幸会文化传播 · 2020.08–2022.05",
    role:"负责", actions:"视觉规范 / 交互排版", boundary:"内容·运营协作",
    did:"建立统一视觉规范与交互排版规则，模板化 + 审稿支撑高频产出。",
    method:"高频输出靠规范，不靠加班。",
-   result:"年均 200+ 篇", ev:"上线截图 · 规范页", path:[]},
+   result:"年均 200+ 篇", ev:"上线截图 · 规范页", path:[],
+   cta:"查看「幸会」公众号推文作品 · 2020.08–2022.05", url:""},
   {i:10,name:"松活食堂 · 餐饮品牌视觉", meta:"餐饮品牌视觉 · 松活食堂 · 2025",
    role:"主导视觉", actions:"命名 / LOGO / VI / 空间氛围 / 小程序界面", boundary:"产品·开发·施工写清",
    did:"从 0 到 1 搭完整视觉链路，保证跨媒介一致性。",
@@ -974,6 +977,7 @@ FEATURED.forEach(f=>{
            <p class="wcfocus-t">${f.did}</p>
            <div class="wcactions">${f.actions.split(/[\/·、]/).map(x=>x.trim()).filter(Boolean).map(x=>`<span>${x}</span>`).join("")}</div>
          </div>
+         ${f.cta?`<a class="wclink" href="${f.url||'#'}" ${f.url?'target="_blank" rel="noopener"':`data-open="${f.i}"`}>${f.cta} →</a>`:""}
          <div class="wcpath">
            <div class="wcp-k">思考路径 · PROCESS <span class="wcp-hint">${(f.path&&f.path.length)?(f.pathHint||"前期方向提案")+' <b class="wcp-zoom">⤢ 点击查看大图</b>':"图片预留位 · 按顺序放入下方 3 个槽"}</span></div>
            <div class="wcpath-grid${(f.path&&f.path.length>5)?" six":(f.path&&f.path.length>4)?" five":(f.path&&f.path.length>3)?" four":""}">
